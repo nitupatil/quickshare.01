@@ -192,3 +192,31 @@ input:focus {border-color:#2779ff}
 @keyframes qs-mascot-bob {0%,100%{translate:0 0}50%{translate:0 -8px}}
 @keyframes qs-prop-wiggle {0%,100%{transform:rotate(0deg)}20%{transform:rotate(7deg)}40%{transform:rotate(-4deg)}}
 @keyframes qs-panel-pop {0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+
+/* v3: simple animated top — little text, Send/Receive first, SEO below */
+body.landing-mode .app-container{padding-top:16px}
+.qs-topbar{width:min(1120px,100%);margin:0 auto 6px}
+.qs-simple-hero{text-align:center;padding:clamp(10px,2.5vh,28px) 16px 4px;animation:qs-rise .55s cubic-bezier(.2,.9,.3,1) both}
+.qs-simple-hero .hero-title{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.05em;margin:0 0 8px}
+.qs-simple-hero .hero-title .highlight{background:linear-gradient(110deg,#156bf5,#12b69c);-webkit-background-clip:text;background-clip:text}
+.qs-simple-hero .hero-sub{font-size:clamp(.9rem,1.4vw,1.02rem);font-weight:650;color:var(--muted);margin:0 auto}
+.qs-simple-scene{height:118px;max-width:430px;margin:2px auto 0;transform:scale(.72)}
+body.landing-mode .split-landing.qs-choices{max-width:880px;margin:6px auto 0;animation:qs-rise .55s .08s cubic-bezier(.2,.9,.3,1) both}
+body.landing-mode .split-btn.qs-choice{min-height:218px}
+.qs-choice-copy strong{font-size:clamp(2rem,3.4vw,2.9rem)}
+.qs-choice-copy small{font-size:.95rem}
+.qs-simple-trust{text-align:center;color:var(--muted);font-size:.82rem;font-weight:750;margin:18px 0 4px}
+body.landing-mode .seo-text-block{margin-top:56px}
+@keyframes qs-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+ .qs-topnav{display:none}
+ .qs-topbar{justify-content:center;margin-bottom:0}
+ body.landing-mode .logo{margin:4px auto 2px}
+ .qs-simple-hero{padding-top:8px}
+ .qs-simple-scene{height:92px;transform:scale(.58);margin-top:-8px}
+ body.landing-mode .split-btn.qs-choice{min-height:236px;padding:14px 10px}
+ .qs-choice-copy strong{font-size:1.7rem}
+ .qs-choice-copy small{font-size:.72rem;min-height:0}
+ body.landing-mode .seo-text-block{margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){.qs-simple-hero,body.landing-mode .split-landing.qs-choices{animation:none}}
