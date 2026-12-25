@@ -164,6 +164,10 @@ function renderFileList() {
         `;
     });
 
+    const addMoreBtn = document.getElementById('add-more-btn');
+    if (addMoreBtn) addMoreBtn.hidden = selectedFilesArray.length === 0;
+    const sendStatusEl = document.getElementById('send-status');
+    if (sendStatusEl && selectedFilesArray.length > 0) sendStatusEl.textContent = '';
     if (totalSize > 50 * 1024 * 1024) {
         uploadBtn.classList.add('danger-btn');
         document.getElementById('upload-text').innerText = 'Size Exceeds 50MB';
@@ -180,8 +184,15 @@ uploadBtn.addEventListener('click', async () => {
     const pin = document.getElementById('sender-pin').value;
     const maxDownloads = document.getElementById('max-downloads').value || 2;
 
-    if (!pin || pin.length !== 4) return alert('Please enter a 4-digit PIN.');
-    if (selectedFilesArray.length === 0) return alert('Add files first!');
+    const sendStatus = document.getElementById('send-status');
+    const showSendError = (msg, focusId) => {
+        if (sendStatus) sendStatus.textContent = msg; else alert(msg);
+        const el = focusId && document.getElementById(focusId);
+        if (el) el.focus();
+    };
+    if (selectedFilesArray.length === 0) return showSendError('Please choose at least one file first.', 'send-drop-zone');
+    if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) return showSendError('Please set a 4-digit PIN (numbers only).', 'sender-pin');
+    if (sendStatus) sendStatus.textContent = '';
 
     uploadBtn.disabled = true;
     document.getElementById('upload-text').innerText = 'PACKING...';
@@ -241,7 +252,7 @@ uploadBtn.addEventListener('click', async () => {
         }, 500);
 
     } catch (err) {
-        alert('Upload failed: ' + err.message);
+        const ss = document.getElementById('send-status'); if (ss) ss.textContent = 'Upload failed: ' + err.message; else alert('Upload failed: ' + err.message);
         if (transferAnim) transferAnim.classList.remove('active');
         uploadBtn.disabled = false;
         document.getElementById('upload-text').innerText = 'SEND';

@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO Optimization -->
-  <title>Share Files Online Free with QR Code & PIN | Quickshares</title>
+  <title>Share Files Online Free with QR Code & PIN | QuickShares</title>
   <meta name="description" content="Share files online for free without signing up. Transfer up to 50 MB between your phone and laptop using a QR code or PIN and OTP. Links expire after 5 minutes.">
   <meta name="keywords" content="quick file share online, file transfer, send files, share files, secure file sharing, fast file drop">
   
@@ -25,10 +25,16 @@
   <link rel="canonical" href="https://quickshares.online/" />
   
   <!-- Open Graph / Social Sharing -->
-  <meta property="og:title" content="Share Files Online Free | Quickshares QR & PIN Transfers">
+  <meta property="og:title" content="Share Files Online Free | QuickShares QR & PIN Transfers">
   <meta property="og:description" content="Move files between devices in a few steps. No account needed: send with a temporary PIN, OTP and QR code.">
   <meta property="og:url" content="https://quickshares.online/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuickShares">
+  <meta property="og:image" content="https://i.ibb.co/Rpb7JdYS/gemini-svg-1.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Share Files Online Free with QR Code & PIN | QuickShares">
+  <meta name="twitter:description" content="Transfer up to 50 MB between phone and laptop with a QR code, PIN and OTP. No signup, links expire in 5 minutes.">
+  <meta name="robots" content="index, follow">
   
   <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/Rpb7JdYS/gemini-svg-1.jpg">
@@ -45,7 +51,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Quickshares.online",
+    "name": "QuickShares",
     "url": "https://quickshares.online",
     "description": "A frictionless, 5-minute temporary file sharing platform. Transfer files securely across devices using a simple PIN and OTP, or via QR code. Files are auto-deleted after 5 minutes.",
     "applicationCategory": "UtilitiesApplication",
@@ -56,6 +62,15 @@
       "priceCurrency": "USD"
     }
   }
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Can I share files online without signing up?","acceptedAnswer":{"@type":"Answer","text":"Yes. QuickShares does not require an account to send or receive files. Use Send Files and Receive Files on the homepage."}},
+    {"@type":"Question","name":"How can I transfer files from my phone to my laptop?","acceptedAnswer":{"@type":"Answer","text":"Open QuickShares on your phone, tap Send Files, choose files and create a transfer. On your laptop, open the site and enter the PIN and OTP, or scan the QR code."}},
+    {"@type":"Question","name":"What is the difference between the PIN and OTP?","acceptedAnswer":{"@type":"Answer","text":"You set the 4-digit PIN yourself when sending. QuickShares generates the OTP automatically after upload. The receiver enters both, or scans the QR code."}},
+    {"@type":"Question","name":"What is the maximum file size?","acceptedAnswer":{"@type":"Answer","text":"QuickShares supports up to 50 MB in total per transfer, including multiple files."}},
+    {"@type":"Question","name":"How long does a file transfer stay available?","acceptedAnswer":{"@type":"Answer","text":"The sharing session expires after five minutes, or sooner if it reaches the download limit you selected."}}
+  ]}
   </script>
 
   <style>
@@ -90,6 +105,14 @@
     /* ---------- APP CONTAINER - MODIFIED FOR INSTANT LOAD ---------- */
     .app-container { position: relative; z-index: 2; opacity: 1; transform: translateY(0); display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; width: 100vw; padding: 10px; overflow: hidden; box-sizing: border-box; }
 
+    .qs-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+    .qs-topbar .logo { margin-bottom:0; }
+    .qs-topnav { display:flex; gap:14px; flex-wrap:wrap; font-size:.9rem; font-weight:700; }
+    .qs-topnav a { color:var(--ink-soft); text-decoration:none; }
+    .qs-topnav a:hover { color:var(--primary); }
+    .qs-field-label { display:block; text-align:left; font-size:.85rem; font-weight:800; margin:10px 0 4px; }
+    .qs-field-help { text-align:left; font-size:.8rem; color:var(--muted); margin:2px 0 6px; }
+    .qs-send-status { text-align:center; color:var(--coral); font-weight:700; margin-top:10px; font-size:.9rem; min-height:1.2em; }
     .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.04em; color: var(--ink); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; user-select: none; }
     .logo-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--primary); border-radius: 10px; color: white; font-size: 1.1rem; transform: rotate(-4deg); transition: transform var(--transition-fast); box-shadow: 0 4px 12px var(--primary-glow); }
     .logo:hover .logo-icon { transform: rotate(4deg) scale(1.05); }
@@ -381,11 +404,20 @@
 
   <div class="app-container" id="app-container">
 
-    <div class="logo" role="banner">
-      <span class="logo-icon" aria-hidden="true">➤</span>
-      <span class="logo-text">QuickShares</span>
-      <span class="logo-dot" aria-hidden="true">.</span>
-    </div>
+    <header class="qs-topbar">
+      <div class="logo" role="banner">
+        <span class="logo-icon" aria-hidden="true">➤</span>
+        <span class="logo-text">QuickShares</span>
+        <span class="logo-dot" aria-hidden="true">.</span>
+      </div>
+      <nav class="qs-topnav" aria-label="QuickShares">
+        <a href="/how-to-use">How it works</a>
+        <a href="/phone-to-laptop-file-transfer">Phone to laptop</a>
+        <a href="/share-files-with-qr-code">QR sharing</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </header>
 
 
     <!-- LANDING VIEW: two prominent, working actions + compact steps. SEO content below stays intact. -->
@@ -393,8 +425,8 @@
       <div class="home-hero qs-home-hero">
         <div class="hero-section">
           <span class="hero-eyebrow"><span class="qs-live-dot" aria-hidden="true"></span> Free sharing · No signup</span>
-          <h1 class="hero-title">Share files in a <span class="highlight">blink.</span></h1>
-          <p class="hero-sub">From your phone to a laptop, or between any two devices. Pick <strong>Send</strong> or <strong>Receive</strong> and you’re on your way.</p>
+          <h1 class="hero-title">Share files online free — in a <span class="highlight">blink.</span></h1>
+          <p class="hero-sub">Transfer files from phone to laptop, or between any two devices — no signup, no app. Pick <strong>Send</strong> or <strong>Receive</strong> and you’re on your way.</p>
           <div class="qs-hero-chips" aria-label="QuickShares features"><span>✦ Up to 50 MB</span><span>◷ 5-minute sharing</span><span>♡ No installation</span></div>
         </div>
         <div class="qs-hero-scene" aria-hidden="true">
@@ -445,9 +477,13 @@
       </div>
       <div id="file-list-container" class="file-list" aria-live="polite"></div>
       <input type="file" id="file-input" multiple hidden aria-hidden="true">
-      <button class="add-more-btn" onclick="document.getElementById('file-input').click()">+ add more files (max 50MB)</button>
-      <input type="text" id="sender-pin" maxlength="4" placeholder="set 4-digit PIN (e.g. 1234)" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      <button class="add-more-btn" id="add-more-btn" hidden onclick="document.getElementById('file-input').click()">+ add more files (max 50MB)</button>
+      <label class="qs-field-label" for="sender-pin">Your PIN (you set this)</label>
+      <p class="qs-field-help">Choose any 4 digits. After upload, QuickShares generates a separate OTP for the receiver.</p>
+      <input type="text" id="sender-pin" maxlength="4" placeholder="set 4-digit PIN (e.g. 1234)" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-describedby="send-status">
+      <label class="qs-field-label" for="max-downloads">Max downloads</label>
       <input type="number" id="max-downloads" placeholder="max downloads (default: 2)" min="1" max="99">
+      <p class="qs-field-help">🔒 Only someone with your PIN + OTP (or QR) can download. Files auto-expire after 5 minutes or the download limit.</p>
 
       <div id="transfer-animation" class="transfer-animation">
         <div class="transfer-scene">
@@ -460,10 +496,11 @@
         </div>
       </div>
 
-      <button id="upload-btn" class="action-btn">
+      <button id="upload-btn" class="action-btn" disabled>
         <span id="action-icon-send" class="action-icon" aria-hidden="true">➜</span>
         <span id="upload-text">SEND</span>
       </button>
+      <p id="send-status" class="qs-send-status" role="alert" aria-live="polite">Choose files and set your 4-digit PIN to send.</p>
     </div>
 
     <!-- ACTIVE SESSION -->
@@ -509,9 +546,11 @@
       <button class="back-btn" onclick="navTo('view-landing')">← back</button>
       <div class="receive-header" style="text-align: center; margin-bottom: 12px;">
         <h2 style="font-size: 1.5rem; font-weight: 900;">Catch files ✦</h2>
-        <p style="font-size: 0.85rem; color: var(--muted);">Enter the PIN and OTP.</p>
+        <p style="font-size: 0.85rem; color: var(--muted);">Scan the sender’s QR with your phone camera, or enter the PIN (set by sender) and OTP (generated by QuickShares).</p>
       </div>
+      <label class="qs-field-label" for="receiver-pin">PIN (set by sender)</label>
       <input type="text" id="receiver-pin" maxlength="4" placeholder="4-digit PIN" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+      <label class="qs-field-label" for="receiver-otp">OTP (shown on sender’s screen)</label>
       <input type="text" id="receiver-otp" maxlength="4" placeholder="4-digit OTP" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
       <button id="verify-btn" class="action-btn">
         <span aria-hidden="true">🔓</span> unlock vault
@@ -535,7 +574,7 @@
 
     <!-- Helpful content is visible to people and search engines on the homepage. -->
     <div class="seo-text-block landing-only">
-      <div class="trust-row" aria-label="Quickshare features">
+      <div class="trust-row" aria-label="QuickShares features">
         <span class="trust-pill">✓ No signup needed</span>
         <span class="trust-pill">▦ QR code transfers</span>
         <span class="trust-pill">◷ Five-minute sharing</span>
@@ -545,7 +584,7 @@
       <section class="seo-section" id="how-it-works">
         <p class="section-kicker">How it works</p>
         <h2>Transfer files between devices in 3 easy steps</h2>
-        <p class="section-lead">Quickshares helps you move files from one device to another without making an account or installing another app. All you need is a modern browser and an internet connection.</p>
+        <p class="section-lead">QuickShares helps you move files from one device to another without making an account or installing another app. All you need is a modern browser and an internet connection.</p>
         <div class="guide-grid">
           <article class="guide-card">
             <span class="guide-icon" aria-hidden="true">📁</span>
@@ -555,12 +594,12 @@
           <article class="guide-card">
             <span class="guide-icon" aria-hidden="true">🔑</span>
             <h3>2. Set a temporary PIN</h3>
-            <p>Enter a four-digit PIN and choose a download limit. After the upload finishes, Quickshares shows a QR code and an OTP to use on the receiving device.</p>
+            <p>Enter a four-digit PIN and choose a download limit. After the upload finishes, QuickShares shows a QR code and an OTP to use on the receiving device.</p>
           </article>
           <article class="guide-card">
             <span class="guide-icon" aria-hidden="true">📲</span>
             <h3>3. Receive your files</h3>
-            <p>Scan the QR code or open Quickshares on another device, tap <strong>Receive Files</strong>, and enter the PIN and OTP. The sharing session lasts up to five minutes.</p>
+            <p>Scan the QR code or open QuickShares on another device, tap <strong>Receive Files</strong>, and enter the PIN and OTP. The sharing session lasts up to five minutes.</p>
           </article>
         </div>
       </section>
@@ -568,7 +607,7 @@
       <section class="seo-section" id="what-you-can-share">
         <p class="section-kicker">Made for everyday sharing</p>
         <h2>A simple way to move files from phone to laptop</h2>
-        <p class="section-lead">Need a document on your laptop that is saved on your phone? Or a photo from one computer on another device? Quickshares is designed for short, browser-based transfers without email attachments or creating a new account.</p>
+        <p class="section-lead">Need a document on your laptop that is saved on your phone? Or a photo from one computer on another device? QuickShares is designed for short, browser-based transfers without email attachments or creating a new account.</p>
         <div class="use-grid">
           <article class="use-card">
             <span class="guide-icon" aria-hidden="true">💻</span>
@@ -595,15 +634,19 @@
         <div class="faq-list">
           <details>
             <summary>Can I share files online without signing up?</summary>
-            <p>Yes. Quickshares does not require you to create an account to send or receive files. Use the Send Files and Receive Files options on the homepage.</p>
+            <p>Yes. QuickShares does not require you to create an account to send or receive files. Use the Send Files and Receive Files options on the homepage.</p>
           </details>
           <details>
             <summary>How can I transfer files from my phone to my laptop?</summary>
-            <p>Open Quickshares on your phone, tap Send Files, choose files and create a transfer. On your laptop, open the site and enter the displayed PIN and OTP. You can also use the QR code when your receiving device can scan it.</p>
+            <p>Open QuickShares on your phone, tap Send Files, choose files and create a transfer. On your laptop, open the site and enter the displayed PIN and OTP. You can also use the QR code when your receiving device can scan it.</p>
+          </details>
+          <details>
+            <summary>What is the difference between the PIN and OTP?</summary>
+            <p>You set the 4-digit PIN yourself when sending. QuickShares generates the OTP automatically after upload. The receiver enters both, or simply scans the QR code.</p>
           </details>
           <details>
             <summary>What is the maximum file size?</summary>
-            <p>Quickshares currently supports up to 50 MB in total per transfer, including when you select multiple files.</p>
+            <p>QuickShares currently supports up to 50 MB in total per transfer, including when you select multiple files.</p>
           </details>
           <details>
             <summary>How long does a file transfer stay available?</summary>
@@ -611,7 +654,7 @@
           </details>
           <details>
             <summary>Do I need to install an app to receive files?</summary>
-            <p>No. Open Quickshares in a modern web browser, select Receive Files, and enter the PIN and OTP shown to the sender.</p>
+            <p>No. Open QuickShares in a modern web browser, select Receive Files, and enter the PIN and OTP shown to the sender.</p>
           </details>
         </div>
       </section>
@@ -660,7 +703,7 @@
   <!-- Performance Fix: Added versioning string to clear old caches -->
   <nav class="qs-mobile-nav" aria-label="QuickShares shortcuts"><button type="button" data-view="view-landing" onclick="navTo('view-landing')"><span aria-hidden="true">⌂</span>Home</button><button type="button" data-view="view-send" onclick="navTo('view-send')"><span aria-hidden="true">↑</span>Send</button><button type="button" data-view="view-receive" onclick="navTo('view-receive')"><span aria-hidden="true">↓</span>Receive</button></nav>
   <script src="./motion.js?v=2.0.0" defer></script>
-  <script type="module" src="app.js?v=1.0.2"></script>
+  <script type="module" src="app.js?v=1.0.3"></script>
 
   <script>
     (function() {
